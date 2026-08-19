@@ -1,0 +1,39 @@
+{
+  "name": "dsh-gitmodules-dir",
+  "version": "0.1.0",
+  "description": "git-partial-submodule bundle for DeepSeek Harness: add, clone, save-sparse and restore-sparse operations for partial (blobless + sparse) git submodules, exposed as a tool plus a built-in skill",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/index.js",
+    "bin/git-partial-submodule.py",
+    "bin/LICENSE.txt",
+    "cordis.patch.yml",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync-script": "bash scripts/sync-script.sh",
+    "smoke": "bash scripts/smoke.sh"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "git",
+    "submodule",
+    "partial-clone",
+    "blobless",
+    "sparse-checkout",
+    "cordis",
+    "plugin",
+    "bundle"
+  ],
+  "license": "MulanPSL-2.0",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# dsh-gitmodules-dir bundle layer.
+#
+# 这一层给 dsh 组合注入一行:
+#   - gitmodules-dir: 插件本身(来自本包 lib/index.js,函数插件具名导出
+#     name / inject / apply)。启动时它:
+#       * 注册内置技能 git-partial-submodule(教学模型如何做 partial submodule
+#         操作,并给出操作时机与注意事项);
+#       * 注册工具 git_partial_submodule,直接包装包内 vendored 的
+#         git-partial-submodule.py(git-partial-submodule 上游项目,Apache-2.0),
+#         支持 add / clone / save-sparse / restore-sparse 四个操作;
+#       * 启动时探测 python3 / git 是否就绪,缺失只告警不阻塞。
+#
+# 用户可在自己的 profile cordis.patch.yml 或 --patch overlay 里按行 id 覆盖,例如:
+#   - 完全禁用本插件(不注册技能与工具):
+#       - id: gitmodules-dir
+#         disabled: true
+- insert:
+    - id: gitmodules-dir
+      name: dsh-gitmodules-dir
